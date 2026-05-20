@@ -27,8 +27,16 @@ def load_data():
     df["target"] = data.target
     return df
 
-df = load_data()
+uploaded_file = st.sidebar.file_uploader(
+    "Upload CSV Dataset",
+    type=["csv"]
+)
 
+if uploaded_file is not None:
+    df = pd.read_csv(uploaded_file)
+else:
+    df = load_data()
+    
 st.sidebar.header("Project Controls")
 method = st.sidebar.selectbox(
     "Select Outlier Detection Method",
